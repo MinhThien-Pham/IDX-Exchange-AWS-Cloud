@@ -5,13 +5,20 @@ app = Flask(__name__)
 
 DATA_PATH = os.environ.get("PROPERTY_DATA_PATH", "rets_property_sample.csv")
 
+TABLE_NAME = os.environ.get("PROPERTIES_TABLE")
+
 def load_properties():
+    # Week 12: read from the DynamoDB Properties table when it is configured
+    if TABLE_NAME:
+        import boto3
+        table = boto3.resource("dynamodb").Table(TABLE_NAME)
+        return table.scan()["Items"]
     with open(DATA_PATH, newline="") as f:
         return list(csv.DictReader(f))
 
 @app.route("/health")
 def health():
-    return jsonify(status="ok", version="1.1")
+    return jsonify(status="ok", version="1.2")
 
 @app.route("/properties")
 def list_properties():
