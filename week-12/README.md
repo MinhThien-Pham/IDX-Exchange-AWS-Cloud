@@ -59,7 +59,10 @@ The app's config (`PROPERTIES_TABLE`) lives in Secrets Manager (`propertylite/co
 3. If ECS can't place a task in that AZ, it uses the other AZ. Check with `aws ecs describe-tasks ... --query "tasks[].availabilityZone"`.
 4. If the NAT Gateway's AZ (us-east-1a) is the one that failed, new tasks can't pull images. Fix: set `single_nat_gateway = false` and `terraform apply` (one NAT per AZ).
 
-## Not done here (I'll do these myself)
+## Recorded walkthrough
 
-- Recorded walkthrough: _link to be added_
-- SAA-C03 practice exam scores + weak-domain notes: _to be added_
+▶️ **[Demo video on YouTube](https://youtu.be/YY-RaZtB5E4)** (~7 min): architecture, `terraform apply` from scratch, a real deploy through GitHub Actions, Secrets Manager, the AZ-failure drill, monitoring, and `terraform destroy`.
+
+## Practice exams
+
+See [practice-exams.md](practice-exams.md).
